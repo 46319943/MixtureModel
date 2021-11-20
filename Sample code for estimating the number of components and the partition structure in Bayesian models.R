@@ -186,15 +186,23 @@ optLstst.old  = -Inf
 optLstst.new = Lstst(cch, DD, Dbar=Dbar)
 maxiter = 50
 niter   = 1
-while((optLstst.old!=optLstst.new)&(niter<=maxiter)){
+while(
+  (optLstst.old!=optLstst.new)
+  &
+  (niter<=maxiter)
+  ){
+  # 遍历每个x
   for(i in 1:n){
+    # 可能不属于任何已有Component，独立出一个Component
     nq   = max(cch) + 1
     q    = rep(0, nq)
+    # 遍历每个Component
     for(s in 1:nq){
       ccht    = cch
       ccht[i] = s
       q[s] = Lstst(ccht, DD, Dbar=Dbar)
     }
+    # 分配到对应Loss最�?/Utility最大的Component�?
     cch[i] = which.max(q)
     cch = as.numeric(factor(cch))
   }
